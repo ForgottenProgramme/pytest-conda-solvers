@@ -7997,3 +7997,32 @@ tests:
           - werkzeug
           - xz
           - zlib
+
+  - name: test_channel_qualified_dependency
+    id: B190
+    provenance:
+      node_id: tests/core/test_solve.py::test_channel_priority_churn_minimized::3
+      commit: 89b1f307476a8309dd8999a19daf8a4cef260f94
+      url: https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L2842-L2880
+    kind: solve
+    description: |
+      foo depends on channel-qualified-low::zlib. high is first and has zlib 2.0;
+      low has zlib 1.0. Classic must install zlib 1.0 from low
+      (conda-rattler-solver#242). Provenance is the nearest channel-priority
+      solve in conda; drop rattler from xfail_solvers after that fix lands.
+    xfail_solvers: [libmamba, rattler]
+    xfail_reason: libmamba ignores the channel; rattler fails to load it (#242)
+    input:
+      channels:
+        - channel-qualified-high
+        - channel-qualified-low
+      subdirs: noarch
+      specs_to_add: foo
+      channel_priority: flexible
+    output:
+      final_state:
+        includes:
+          - channel-qualified-high/noarch::foo-1.0-0
+          - channel-qualified-low/noarch::zlib-1.0-0
+        excludes:
+          - channel-qualified-high/noarch::zlib-2.0-0
