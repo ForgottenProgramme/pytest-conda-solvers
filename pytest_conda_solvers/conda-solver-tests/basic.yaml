@@ -8016,7 +8016,6 @@ tests:
       channels:
         - channel-qualified-high
         - channel-qualified-low
-      subdirs: noarch
       specs_to_add: foo
       channel_priority: flexible
     output:
