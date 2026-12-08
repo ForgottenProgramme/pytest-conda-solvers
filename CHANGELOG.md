@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `names` check on `final_state`, pinning the set of package names in a solution without fixing versions or builds
 - B187 to B189b, porting the record sets that conda's `tests/models/test_prefix_graph.py` builds on channel-4 and channel-5, and a `channel-5` entry in `TestChannel`
 - B190: channel-qualified dependency (`channel::pkg`); libmamba and rattler xfail (conda/conda-rattler-solver#242)
+- Add base test for an offline solve against a fresh package cache. (#144)
 
 ### Changed
 
